@@ -2,13 +2,13 @@ package com.deepak.ecommerce_backend.controller;
 
 import com.deepak.ecommerce_backend.dto.UserDto;
 import com.deepak.ecommerce_backend.service.Impl.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("api/v1/auth")
-@SuppressWarnings("all")
 public class AuthController {
 
     private final UserService userService;
@@ -18,7 +18,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserDto.Response> register(@RequestBody UserDto.RegisterRequest userDto) {
+    public ResponseEntity<UserDto.Response> register(@Valid @RequestBody UserDto.RegisterRequest userDto) {
         return new ResponseEntity<>(userService.registerUser(userDto), HttpStatus.CREATED);
     }
 

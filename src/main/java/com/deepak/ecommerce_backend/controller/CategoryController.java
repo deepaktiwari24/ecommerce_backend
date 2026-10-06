@@ -2,13 +2,13 @@ package com.deepak.ecommerce_backend.controller;
 
 import com.deepak.ecommerce_backend.dto.CategoryDto;
 import com.deepak.ecommerce_backend.service.Impl.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@SuppressWarnings("all")
 @RestController
 @RequestMapping("api/v1/admin/categories")
 public class CategoryController {
@@ -20,7 +20,7 @@ public class CategoryController {
     }
 
     @PostMapping
-    public ResponseEntity<CategoryDto.CategoryResponse> createCategory(@RequestBody CategoryDto.CategoryRequest categoryRequest) {
+    public ResponseEntity<CategoryDto.CategoryResponse> createCategory(@Valid @RequestBody CategoryDto.CategoryRequest categoryRequest) {
         return new ResponseEntity<>(categoryService.createCategory(categoryRequest), HttpStatus.CREATED);
     }
 
