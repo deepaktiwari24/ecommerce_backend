@@ -11,7 +11,7 @@ public interface IProductService {
 
    List<ProductDto.ProductResponse> getAllProduct();
 
-   List<ProductDto.ProductResponse> getProductByCategoryPublicId (UUID publicId);
+   List<ProductDto.ProductResponse> getProductByCategoryPublicId (String publicId);
 
 
 }

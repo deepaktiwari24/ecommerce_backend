@@ -6,7 +6,8 @@ import com.deepak.ecommerce_backend.dto.CartItemDto;
 import java.util.UUID;
 
 public interface ICartService {
-    CartDto.CartResponse addItemToCart(UUID userPublicId, CartItemDto.CartItemRequest cartItemRequest);
-    CartDto.CartResponse removeItemFromCart(UUID userPublicId,UUID productPublicId);
-    void clearCart(UUID userPublicId);
+    CartDto.CartResponse addItemToCart(String userPublicId, CartItemDto.CartItemRequest cartItemRequest);
+    CartItemDto.CartItemResponse getAllCartItems();
+    CartDto.CartResponse removeItemFromCart(String userPublicId,String productPublicId);
+    void clearCart(String userPublicId);
 }

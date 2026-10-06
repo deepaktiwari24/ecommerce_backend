@@ -3,15 +3,16 @@ package com.deepak.ecommerce_backend.service.Impl;
 import com.deepak.ecommerce_backend.dto.ProductDto;
 import com.deepak.ecommerce_backend.entity.Category;
 import com.deepak.ecommerce_backend.entity.Product;
+import com.deepak.ecommerce_backend.exceptions.ResourceNotFoundException;
 import com.deepak.ecommerce_backend.repository.CategoryRepository;
 import com.deepak.ecommerce_backend.repository.ProductRepository;
 import com.deepak.ecommerce_backend.service.IProductService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class ProductService implements IProductService {
 
@@ -25,9 +26,9 @@ public class ProductService implements IProductService {
 
     @Override
     public ProductDto.ProductResponse createProduct(ProductDto.ProductRequest productRequest) {
-        Category category = categoryRepository.findByPublicId(productRequest.publicId())
-                .orElseThrow(() -> new RuntimeException("No Orphan allowed"));
-
+        log.info("Creating Product with Category id: {}", productRequest.categoryPublicId());
+        Category category = categoryRepository.findByPublicId(productRequest.categoryPublicId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId", productRequest.categoryPublicId()));
         Product product = new Product();
         product.setName(productRequest.name());
         product.setDescription(productRequest.description());
@@ -36,7 +37,7 @@ public class ProductService implements IProductService {
         product.setStockQuantity(productRequest.stockQuantity());
         product.setCategory(category);
         Product savedProduct = productRepository.save(product);
-
+        log.info("Product Created with id: {}", savedProduct.getPublicId());
         return new ProductDto.ProductResponse(
                 savedProduct.getPublicId(),
                 savedProduct.getName(),
@@ -52,6 +53,7 @@ public class ProductService implements IProductService {
 
     @Override
     public List<ProductDto.ProductResponse> getAllProduct() {
+        log.info("Retrieving {} products", productRepository.findAll().size());
         return productRepository.findAll()
                 .stream().map(product -> new ProductDto.ProductResponse(
                         product.getPublicId(),
@@ -67,8 +69,9 @@ public class ProductService implements IProductService {
     }
 
     @Override
-    public List<ProductDto.ProductResponse> getProductByCategoryPublicId(UUID publicId) {
-       return productRepository.findAllByCategoryPublicId(publicId)
+    public List<ProductDto.ProductResponse> getProductByCategoryPublicId(String publicId) {
+        log.info("Getting All Products by Category id: {}", publicId);
+        return productRepository.findAllByCategoryPublicId(publicId)
                 .stream().map(product -> new ProductDto.ProductResponse(
                         product.getPublicId(),
                         product.getName(),

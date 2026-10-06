@@ -3,16 +3,20 @@ package com.deepak.ecommerce_backend.service.Impl;
 import com.deepak.ecommerce_backend.dto.UserDto;
 import com.deepak.ecommerce_backend.entity.Cart;
 import com.deepak.ecommerce_backend.entity.User;
+import com.deepak.ecommerce_backend.exceptions.DuplicateEmailException;
+import com.deepak.ecommerce_backend.exceptions.ResourceNotFoundException;
 import com.deepak.ecommerce_backend.repository.CartRepository;
 import com.deepak.ecommerce_backend.repository.UserRepository;
 import com.deepak.ecommerce_backend.service.IUserService;
+
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.util.Optional;
 
+@Slf4j
 @Service
 public class UserService implements IUserService {
 
@@ -29,8 +33,9 @@ public class UserService implements IUserService {
     @Override
     @Transactional
     public UserDto.Response registerUser(UserDto.RegisterRequest userDto) {
+        log.info("User Registration Request with email: {}", userDto.email());
         if (userRepository.existsByEmail(userDto.email())) {
-            throw new RuntimeException("Email is already registered!");
+            throw new DuplicateEmailException("User", "email", userDto.email());
         }
         User user = new User();
         user.setName(userDto.name());
@@ -42,6 +47,7 @@ public class UserService implements IUserService {
         cart.setUser(user);
         cart.setTotalPrice(BigDecimal.valueOf(0));
         cartRepository.save(cart);
+        log.info("Cart with id: {} Created for user with id: {}", cart.getPublicId(), savedUser.getPublicId());
         return new UserDto.Response(
                 savedUser.getPublicId(),
                 savedUser.getName(),
@@ -58,7 +64,8 @@ public class UserService implements IUserService {
 
     @Override
     public UserDto.Response getUserByEmail(String email) {
-        User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("No User with this email exists"));
+        log.info("Get User by email: {}", email);
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
         return new UserDto.Response(
                 user.getPublicId(),
                 user.getName(),
