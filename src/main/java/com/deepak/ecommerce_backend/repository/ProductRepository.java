@@ -8,12 +8,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@SuppressWarnings("all")
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    Optional<Product> findByPublicId(UUID PublicId);
+    Optional<Product> findByPublicId(String PublicId);
 
-    List<Product> findAllByCategoryPublicId(UUID publicId);
+    List<Product> findAllByCategoryPublicId(String publicId);
 
 }

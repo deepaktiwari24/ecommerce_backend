@@ -8,13 +8,12 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.UUID;
 
-@SuppressWarnings("all")
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     boolean existsByName(String name);
 
-    Optional<Category> findByPublicId(UUID publicId);
+    Optional<Category> findByPublicId(String publicId);
 
 
 }

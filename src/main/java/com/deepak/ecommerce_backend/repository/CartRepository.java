@@ -9,13 +9,12 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.UUID;
 
-@SuppressWarnings("all")
 @Repository
 public interface CartRepository extends JpaRepository<Cart, Long> {
 
     @Query(value = "SELECT c.* FROM carts c " +
             "JOIN users u ON c.user_id = u.id " +
-            "WHERE u.public_id = UUID_TO_BIN(:publicId)",
+            "WHERE u.public_id = :publicId",
             nativeQuery = true)
     Optional<Cart> findByPublicId(@Param("publicId") String publicId);
 

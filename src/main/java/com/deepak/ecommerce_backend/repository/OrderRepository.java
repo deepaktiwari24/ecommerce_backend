@@ -4,7 +4,11 @@ import com.deepak.ecommerce_backend.entity.Order;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-@SuppressWarnings("all")
+import java.util.Optional;
+import java.util.UUID;
+
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
+
+    Optional<Order> findByPublicId(String publicId);
 }
