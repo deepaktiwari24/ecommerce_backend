@@ -8,7 +8,7 @@ import java.util.UUID;
 @Service
 public class CartDto {
     public record CartResponse(
-            UUID publicId,
+            String cartPublicId,
             BigDecimal totalPrice
     ){}
 }

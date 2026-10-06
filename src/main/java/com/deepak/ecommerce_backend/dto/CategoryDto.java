@@ -4,7 +4,6 @@ import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 
 import java.time.Instant;
-import java.util.UUID;
 
 public class CategoryDto {
 
@@ -15,7 +14,7 @@ public class CategoryDto {
     ){};
 
     public record CategoryResponse(
-            UUID publicId,
+            String categoryPublicId,
             String name,
             Instant createdAt,
             Instant updateAt

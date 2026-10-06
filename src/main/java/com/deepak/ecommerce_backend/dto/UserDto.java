@@ -1,6 +1,5 @@
 package com.deepak.ecommerce_backend.dto;
 
-import com.deepak.ecommerce_backend.entity.Cart;
 import com.deepak.ecommerce_backend.enums.Role;
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.Email;
@@ -8,14 +7,13 @@ import jakarta.validation.constraints.NotBlank;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 public class UserDto {
 
     public record RegisterRequest(
 
             @NotBlank(message = "name is required")
-            @Column(nullable = false, unique = true, length = 50)
+            @Column(nullable = false, length = 50)
             String name,
 
             @NotBlank(message = "password is required")
@@ -33,7 +31,7 @@ public class UserDto {
     ){}
 
     public record Response(
-            UUID publicId,
+            String userPublicId,
             String name,
             String email,
             String phone,
@@ -42,7 +40,7 @@ public class UserDto {
             Instant createdAt,
             Instant updateAt,
             Role role,
-            UUID cartPublicId
+            String cartPublicId
     ){}
 
 }

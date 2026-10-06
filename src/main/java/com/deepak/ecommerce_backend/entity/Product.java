@@ -30,7 +30,7 @@ public class Product extends BaseEntity {
     private String name;
 
     @NotBlank(message = "Description is required")
-    @Size(min = 20, max = 1000)
+    @Size(min = 20, max = 1000, message = "description must be between 20 and 1000")
     @Column(nullable = false)
     private String description;
 

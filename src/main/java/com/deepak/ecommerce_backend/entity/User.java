@@ -31,7 +31,7 @@ public class User extends BaseEntity {
 
     @NotBlank(message = "Username is required")
     @Size(min = 3, max = 50, message = "username must be between 3 and 50")
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(nullable = false, length = 50)
     private String name;
 
     @NotBlank

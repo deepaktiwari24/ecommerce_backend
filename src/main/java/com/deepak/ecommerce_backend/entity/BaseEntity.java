@@ -18,8 +18,8 @@ import java.time.Instant;
 @EntityListeners(AuditingEntityListener.class)
 public abstract class BaseEntity {
 
-    @Column( name = "public_id", nullable = false, unique = true, updatable = false)
-    private UUID publicId;
+    @Column(name = "public_id", nullable = false, unique = true, updatable = false)
+    private String publicId; // changed from UUID to String
 
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -32,7 +32,7 @@ public abstract class BaseEntity {
     @PrePersist
     protected void onCreate(){
         if(publicId == null) {
-            this.publicId = UUID.randomUUID();
+            this.publicId = UUID.randomUUID().toString();
         }
     }
 }

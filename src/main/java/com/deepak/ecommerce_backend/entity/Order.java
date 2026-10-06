@@ -40,7 +40,7 @@ public class Order extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
-    @ManyToOne      //    fetch = FetchType.LAZY  check the N+1 problem later
+    @ManyToOne(fetch = FetchType.LAZY) //  check the N+1 problem later
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 

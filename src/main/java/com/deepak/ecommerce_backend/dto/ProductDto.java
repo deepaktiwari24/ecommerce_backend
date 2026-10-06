@@ -33,13 +33,13 @@ public class ProductDto {
             @NotBlank(message = "Image URL is required")
             String imageURL,
 
-            @NotNull(message = "Public ID is mandatory")
-            UUID publicId
+            @NotNull(message = "category public ID is mandatory")
+            String categoryPublicId
     ) {
     }
 
     public record ProductResponse(
-            UUID publicId,
+            String productPublicId,
             String name,
             String description,
             BigDecimal price,
