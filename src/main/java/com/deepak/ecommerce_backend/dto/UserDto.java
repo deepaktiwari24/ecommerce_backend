@@ -10,6 +10,17 @@ import java.time.LocalDateTime;
 
 public class UserDto {
 
+    public record LoginRequest(
+            @NotBlank
+            String email,
+            @NotBlank
+            String password
+            ){}
+
+    public record LoginResponse(
+            String accessToken
+    ){}
+
     public record RegisterRequest(
 
             @NotBlank(message = "name is required")
