@@ -1,7 +1,6 @@
 package com.deepak.ecommerce_backend.security;
 
 import com.deepak.ecommerce_backend.dto.APIErrorResponse;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

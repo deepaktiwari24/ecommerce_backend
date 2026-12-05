@@ -44,7 +44,7 @@ public class User extends BaseEntity {
     private String email;
 
     @Size(max = 15)
-    @Column(length = 15)
+    @Column(nullable = false, unique = true, length = 15)
     private String phone;
 
     @Enumerated(EnumType.STRING)

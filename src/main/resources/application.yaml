@@ -1,3 +1,8 @@
+ecommerce:
+  app:
+    jwtSecret: ${JWT_SECRET}
+    jwtExpiration: ${JWT_EXPIRE}
+
 spring:
   application:
     name: ecommerce-backend
